@@ -5,40 +5,27 @@
   <xtce:SpaceSystem name="TO_DEBUG_HKPACKET">
     <xtce:TelemetryMetaData>
       <xtce:ParameterTypeSet>
-        <xtce:IntegerParameterType name="CMDCOUNTER_Type"
-          shortDescription="Count of all commands received." signed="false">
-          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned" />
+        <xtce:IntegerParameterType name="CMDCOUNTER_Type" shortDescription="Count of all commands received." signed="false">
+          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
         </xtce:IntegerParameterType>
-        <xtce:IntegerParameterType name="ERRCOUNTER_Type"
-          shortDescription="Count of command errors." signed="false">
-          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned" />
-        </xtce:IntegerParameterType>
-        <xtce:IntegerParameterType name="SPARE_0_Type" shortDescription="" signed="false">
-          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned" />
-        </xtce:IntegerParameterType>
-        <xtce:IntegerParameterType name="SPARE_1_Type" shortDescription="" signed="false">
-          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned" />
+        <xtce:IntegerParameterType name="ERRCOUNTER_Type" shortDescription="Count of command errors." signed="false">
+          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
         </xtce:IntegerParameterType>
       </xtce:ParameterTypeSet>
       <xtce:ParameterSet>
-        <xtce:Parameter name="CMDCOUNTER" parameterTypeRef="CMDCOUNTER_Type" />
-        <xtce:Parameter name="ERRCOUNTER" parameterTypeRef="ERRCOUNTER_Type" />
-        <xtce:Parameter name="SPARE_0" parameterTypeRef="SPARE_0_Type" />
-        <xtce:Parameter name="SPARE_1" parameterTypeRef="SPARE_1_Type" />
+        <xtce:Parameter name="CMDCOUNTER" parameterTypeRef="CMDCOUNTER_Type"/>
+        <xtce:Parameter name="ERRCOUNTER" parameterTypeRef="ERRCOUNTER_Type"/>
       </xtce:ParameterSet>
       <xtce:ContainerSet>
-        <xtce:SequenceContainer name="TO_DEBUG_HKPACKET"
-          shortDescription="Housekeeping Packet Structure">
+        <xtce:SequenceContainer name="TO_DEBUG_HKPACKET" shortDescription="Housekeeping Packet Structure">
           <xtce:EntryList>
-            <xtce:ParameterRefEntry parameterRef="CMDCOUNTER" />
-            <xtce:ParameterRefEntry parameterRef="ERRCOUNTER" />
-            <xtce:ParameterRefEntry parameterRef="SPARE_0" />
-            <xtce:ParameterRefEntry parameterRef="SPARE_1" />
+            <xtce:ParameterRefEntry parameterRef="CMDCOUNTER"/>
+            <xtce:ParameterRefEntry parameterRef="ERRCOUNTER"/>
           </xtce:EntryList>
           <xtce:BaseContainer containerRef="/CCSDS/CCSDS_TM">
             <xtce:RestrictionCriteria>
               <xtce:ComparisonList>
-                <xtce:Comparison parameterRef="/CCSDS/CCSDS_STREAMID" value="2280" />
+                <xtce:Comparison parameterRef="/CCSDS/CCSDS_STREAMID" value="2280"/>
               </xtce:ComparisonList>
             </xtce:RestrictionCriteria>
           </xtce:BaseContainer>
@@ -65,44 +52,67 @@
             byteOrder="leastSignificantByteFirst" />
           <xtce:ValidRange minInclusive="0" maxInclusive="65535" />
         </xtce:IntegerArgumentType>
+        <xtce:IntegerArgumentType name="TO_DEBUG_ADD_PKT_CC__STREAM_Type" initialValue="0" shortDescription="Message ID to add" signed="false">
+          <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned" byteOrder="leastSignificantByteFirst"/>
+          <xtce:ValidRange minInclusive="0" maxInclusive="4294967295"/>
+        </xtce:IntegerArgumentType>
+        <xtce:IntegerArgumentType name="TO_DEBUG_ADD_PKT_CC__PRIORITY_Type" initialValue="0" shortDescription="QoS priority" signed="false">
+          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+          <xtce:ValidRange minInclusive="0" maxInclusive="255"/>
+        </xtce:IntegerArgumentType>
+        <xtce:IntegerArgumentType name="TO_DEBUG_ADD_PKT_CC__RELIABILITY_Type" initialValue="0" shortDescription="QoS reliability" signed="false">
+          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+          <xtce:ValidRange minInclusive="0" maxInclusive="255"/>
+        </xtce:IntegerArgumentType>
+        <xtce:IntegerArgumentType name="TO_DEBUG_ADD_PKT_CC__BUFLIMIT_Type" initialValue="4" shortDescription="Pipe message limit for this message ID" signed="false">
+          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+          <xtce:ValidRange minInclusive="0" maxInclusive="255"/>
+        </xtce:IntegerArgumentType>
+        <xtce:IntegerArgumentType name="TO_DEBUG_ADD_PKT_CC__PADDING_Type" initialValue="0" shortDescription="Structure padding" signed="false">
+          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+          <xtce:ValidRange minInclusive="0" maxInclusive="0"/>
+        </xtce:IntegerArgumentType>
+        <xtce:IntegerArgumentType name="TO_DEBUG_REMOVE_PKT_CC__STREAM_Type" initialValue="0" shortDescription="Message ID to remove" signed="false">
+          <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned" byteOrder="leastSignificantByteFirst"/>
+          <xtce:ValidRange minInclusive="0" maxInclusive="4294967295"/>
+        </xtce:IntegerArgumentType>
+        <xtce:StringArgumentType name="TO_DEBUG_ENABLE_OUTPUT_CC__DEST_IP_Type" characterWidth="8" initialValue="cosmos" shortDescription="Destination IP or hostname">
+          <xtce:StringDataEncoding encoding="UTF-8">
+            <xtce:SizeInBits>
+              <xtce:Fixed>
+                <xtce:FixedValue>128</xtce:FixedValue>
+              </xtce:Fixed>
+            </xtce:SizeInBits>
+          </xtce:StringDataEncoding>
+        </xtce:StringArgumentType>
       </xtce:ArgumentTypeSet>
       <xtce:MetaCommandSet>
-        <xtce:MetaCommand name="TO_DEBUG_REMOVE_ALL_PKT_CC">
+        <xtce:MetaCommand name="TO_DEBUG_REMOVE_ALL_PKT_CC" shortDescription="Remove all packets">
           <xtce:BaseMetaCommand metaCommandRef="/CCSDS/CCSDS_TC">
             <xtce:ArgumentAssignmentList>
-              <xtce:ArgumentAssignment argumentName="CCSDS_STREAMID" argumentValue="0x18E8" />
-              <xtce:ArgumentAssignment argumentName="CCSDS_FC" argumentValue="5" />
+              <xtce:ArgumentAssignment argumentName="CCSDS_STREAMID" argumentValue="6376"/>
+              <xtce:ArgumentAssignment argumentName="CCSDS_FC" argumentValue="5"/>
             </xtce:ArgumentAssignmentList>
           </xtce:BaseMetaCommand>
-          <xtce:ArgumentList>
-            <xtce:Argument name="DEST_IP" argumentTypeRef="DEST_IP_Type" />
-            <xtce:Argument name="DEST_PORT" argumentTypeRef="DEST_PORT_Type" />
-          </xtce:ArgumentList>
           <xtce:CommandContainer name="TO_DEBUG_TO_DEBUG_REMOVE_ALL_PKT_CC_CommandContainer">
             <xtce:EntryList>
-              <xtce:ArgumentRefEntry argumentRef="DEST_IP" />
-              <xtce:ArgumentRefEntry argumentRef="DEST_PORT" />
             </xtce:EntryList>
-            <xtce:BaseContainer containerRef="/CCSDS/CCSDS_TC_CommandContainer" />
           </xtce:CommandContainer>
         </xtce:MetaCommand>
-        <xtce:MetaCommand name="TO_DEBUG_ENABLE_OUTPUT_CC">
+        <xtce:MetaCommand name="TO_DEBUG_ENABLE_OUTPUT_CC" shortDescription="Enable Output Command (cFS v7 TO_LAB: code 6, destination only; port is TO_LAB_MISSION_TLM_PORT 5013)">
           <xtce:BaseMetaCommand metaCommandRef="/CCSDS/CCSDS_TC">
             <xtce:ArgumentAssignmentList>
-              <xtce:ArgumentAssignment argumentName="CCSDS_STREAMID" argumentValue="0x18E8" />
-              <xtce:ArgumentAssignment argumentName="CCSDS_FC" argumentValue="2" />
+              <xtce:ArgumentAssignment argumentName="CCSDS_STREAMID" argumentValue="6376"/>
+              <xtce:ArgumentAssignment argumentName="CCSDS_FC" argumentValue="6"/>
             </xtce:ArgumentAssignmentList>
           </xtce:BaseMetaCommand>
           <xtce:ArgumentList>
-            <xtce:Argument name="DEST_IP" argumentTypeRef="DEST_IP_Type" />
-            <xtce:Argument name="DEST_PORT" argumentTypeRef="DEST_PORT_Type" />
+            <xtce:Argument name="DEST_IP" argumentTypeRef="TO_DEBUG_ENABLE_OUTPUT_CC__DEST_IP_Type"/>
           </xtce:ArgumentList>
           <xtce:CommandContainer name="TO_DEBUG_TO_DEBUG_ENABLE_OUTPUT_CC_CommandContainer">
             <xtce:EntryList>
-              <xtce:ArgumentRefEntry argumentRef="DEST_IP" />
-              <xtce:ArgumentRefEntry argumentRef="DEST_PORT" />
+              <xtce:ArgumentRefEntry argumentRef="DEST_IP"/>
             </xtce:EntryList>
-            <xtce:BaseContainer containerRef="/CCSDS/CCSDS_TC_CommandContainer" />
           </xtce:CommandContainer>
         </xtce:MetaCommand>
         <xtce:MetaCommand name="TO_DEBUG_NOOP_CC">
@@ -114,6 +124,70 @@
           </xtce:BaseMetaCommand>
           <xtce:CommandContainer name="TO_DEBUG_TO_DEBUG_NOOP_CC_CommandContainer">
             <xtce:EntryList />          
+          </xtce:CommandContainer>
+        </xtce:MetaCommand>
+        <xtce:MetaCommand name="TO_DEBUG_RESET_STATUS_CC" shortDescription="Reset Counters Command">
+          <xtce:BaseMetaCommand metaCommandRef="/CCSDS/CCSDS_TC">
+            <xtce:ArgumentAssignmentList>
+              <xtce:ArgumentAssignment argumentName="CCSDS_STREAMID" argumentValue="6376"/>
+              <xtce:ArgumentAssignment argumentName="CCSDS_FC" argumentValue="1"/>
+            </xtce:ArgumentAssignmentList>
+          </xtce:BaseMetaCommand>
+          <xtce:CommandContainer name="TO_DEBUG_TO_DEBUG_RESET_STATUS_CC_CommandContainer">
+            <xtce:EntryList>
+            </xtce:EntryList>
+          </xtce:CommandContainer>
+        </xtce:MetaCommand>
+        <xtce:MetaCommand name="TO_DEBUG_ADD_PKT_CC" shortDescription="Add Packet Command (subscribe TO_LAB to a message ID)">
+          <xtce:BaseMetaCommand metaCommandRef="/CCSDS/CCSDS_TC">
+            <xtce:ArgumentAssignmentList>
+              <xtce:ArgumentAssignment argumentName="CCSDS_STREAMID" argumentValue="6376"/>
+              <xtce:ArgumentAssignment argumentName="CCSDS_FC" argumentValue="2"/>
+            </xtce:ArgumentAssignmentList>
+          </xtce:BaseMetaCommand>
+          <xtce:ArgumentList>
+            <xtce:Argument name="STREAM" argumentTypeRef="TO_DEBUG_ADD_PKT_CC__STREAM_Type"/>
+            <xtce:Argument name="PRIORITY" argumentTypeRef="TO_DEBUG_ADD_PKT_CC__PRIORITY_Type"/>
+            <xtce:Argument name="RELIABILITY" argumentTypeRef="TO_DEBUG_ADD_PKT_CC__RELIABILITY_Type"/>
+            <xtce:Argument name="BUFLIMIT" argumentTypeRef="TO_DEBUG_ADD_PKT_CC__BUFLIMIT_Type"/>
+            <xtce:Argument name="PADDING" argumentTypeRef="TO_DEBUG_ADD_PKT_CC__PADDING_Type"/>
+          </xtce:ArgumentList>
+          <xtce:CommandContainer name="TO_DEBUG_TO_DEBUG_ADD_PKT_CC_CommandContainer">
+            <xtce:EntryList>
+              <xtce:ArgumentRefEntry argumentRef="STREAM"/>
+              <xtce:ArgumentRefEntry argumentRef="PRIORITY"/>
+              <xtce:ArgumentRefEntry argumentRef="RELIABILITY"/>
+              <xtce:ArgumentRefEntry argumentRef="BUFLIMIT"/>
+              <xtce:ArgumentRefEntry argumentRef="PADDING"/>
+            </xtce:EntryList>
+          </xtce:CommandContainer>
+        </xtce:MetaCommand>
+        <xtce:MetaCommand name="TO_DEBUG_SEND_DATA_TYPES_CC" shortDescription="Send Data Types Packet Command">
+          <xtce:BaseMetaCommand metaCommandRef="/CCSDS/CCSDS_TC">
+            <xtce:ArgumentAssignmentList>
+              <xtce:ArgumentAssignment argumentName="CCSDS_STREAMID" argumentValue="6376"/>
+              <xtce:ArgumentAssignment argumentName="CCSDS_FC" argumentValue="3"/>
+            </xtce:ArgumentAssignmentList>
+          </xtce:BaseMetaCommand>
+          <xtce:CommandContainer name="TO_DEBUG_TO_DEBUG_SEND_DATA_TYPES_CC_CommandContainer">
+            <xtce:EntryList>
+            </xtce:EntryList>
+          </xtce:CommandContainer>
+        </xtce:MetaCommand>
+        <xtce:MetaCommand name="TO_DEBUG_REMOVE_PKT_CC" shortDescription="Remove Packet Command (unsubscribe TO_LAB from a message ID)">
+          <xtce:BaseMetaCommand metaCommandRef="/CCSDS/CCSDS_TC">
+            <xtce:ArgumentAssignmentList>
+              <xtce:ArgumentAssignment argumentName="CCSDS_STREAMID" argumentValue="6376"/>
+              <xtce:ArgumentAssignment argumentName="CCSDS_FC" argumentValue="4"/>
+            </xtce:ArgumentAssignmentList>
+          </xtce:BaseMetaCommand>
+          <xtce:ArgumentList>
+            <xtce:Argument name="STREAM" argumentTypeRef="TO_DEBUG_REMOVE_PKT_CC__STREAM_Type"/>
+          </xtce:ArgumentList>
+          <xtce:CommandContainer name="TO_DEBUG_TO_DEBUG_REMOVE_PKT_CC_CommandContainer">
+            <xtce:EntryList>
+              <xtce:ArgumentRefEntry argumentRef="STREAM"/>
+            </xtce:EntryList>
           </xtce:CommandContainer>
         </xtce:MetaCommand>
       </xtce:MetaCommandSet>

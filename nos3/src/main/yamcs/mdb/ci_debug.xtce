@@ -9,31 +9,36 @@
         <xtce:IntegerParameterType name="ERRCOUNTER_Type" shortDescription="Count of command errors." signed="false">
           <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
         </xtce:IntegerParameterType>
-        <xtce:IntegerParameterType name="INGEST_PACKETS_Type" shortDescription="" signed="false">
+        <xtce:IntegerParameterType name="ENABLE_CHECKSUMS_Type" shortDescription="Command checksum validation enabled." signed="false">
+          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        </xtce:IntegerParameterType>
+        <xtce:IntegerParameterType name="SOCKET_CONNECTED_Type" shortDescription="Command ingest socket connected." signed="false">
+          <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        </xtce:IntegerParameterType>
+        <xtce:IntegerParameterType name="INGEST_PACKETS_Type" shortDescription="Count of packets ingested." signed="false">
           <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned" byteOrder="leastSignificantByteFirst"/>
         </xtce:IntegerParameterType>
-        <xtce:IntegerParameterType name="INGEST_ERRORS_Type" shortDescription="" signed="false">
-          <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned" byteOrder="leastSignificantByteFirst"/>
-        </xtce:IntegerParameterType>
-        <xtce:IntegerParameterType name="UART_CONNECTED_Type" shortDescription="" signed="false">
+        <xtce:IntegerParameterType name="INGEST_ERRORS_Type" shortDescription="Count of packet ingest errors." signed="false">
           <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned" byteOrder="leastSignificantByteFirst"/>
         </xtce:IntegerParameterType>
       </xtce:ParameterTypeSet>
       <xtce:ParameterSet>
         <xtce:Parameter name="CMDCOUNTER" parameterTypeRef="CMDCOUNTER_Type"/>
         <xtce:Parameter name="ERRCOUNTER" parameterTypeRef="ERRCOUNTER_Type"/>
+        <xtce:Parameter name="ENABLE_CHECKSUMS" parameterTypeRef="ENABLE_CHECKSUMS_Type"/>
+        <xtce:Parameter name="SOCKET_CONNECTED" parameterTypeRef="SOCKET_CONNECTED_Type"/>
         <xtce:Parameter name="INGEST_PACKETS" parameterTypeRef="INGEST_PACKETS_Type"/>
         <xtce:Parameter name="INGEST_ERRORS" parameterTypeRef="INGEST_ERRORS_Type"/>
-        <xtce:Parameter name="UART_CONNECTED" parameterTypeRef="UART_CONNECTED_Type"/>
       </xtce:ParameterSet>
       <xtce:ContainerSet>
         <xtce:SequenceContainer name="CI_DEBUG_HKPACKET" shortDescription="Housekeeping Packet Structure">
           <xtce:EntryList>
             <xtce:ParameterRefEntry parameterRef="CMDCOUNTER"/>
             <xtce:ParameterRefEntry parameterRef="ERRCOUNTER"/>
+            <xtce:ParameterRefEntry parameterRef="ENABLE_CHECKSUMS"/>
+            <xtce:ParameterRefEntry parameterRef="SOCKET_CONNECTED"/>
             <xtce:ParameterRefEntry parameterRef="INGEST_PACKETS"/>
             <xtce:ParameterRefEntry parameterRef="INGEST_ERRORS"/>
-            <xtce:ParameterRefEntry parameterRef="UART_CONNECTED"/>
           </xtce:EntryList>
           <xtce:BaseContainer containerRef="/CCSDS/CCSDS_TM">
             <xtce:RestrictionCriteria>
@@ -50,16 +55,16 @@
     <xtce:CommandMetaData>
       <xtce:ArgumentTypeSet/>
       <xtce:MetaCommandSet>
-        <xtce:MetaCommand name="CI_DEBUG_RESET_COUNTERS_CC">
+        <xtce:MetaCommand name="CI_DEBUG_RESET_COUNTERS_CC" shortDescription="Reset Counters">
           <xtce:BaseMetaCommand metaCommandRef="/CCSDS/CCSDS_TC">
             <xtce:ArgumentAssignmentList>
               <xtce:ArgumentAssignment argumentName="CCSDS_STREAMID" argumentValue="6368"/>
-              <xtce:ArgumentAssignment argumentName="CCSDS_FC" argumentValue="2"/>
+              <xtce:ArgumentAssignment argumentName="CCSDS_FC" argumentValue="1"/>
             </xtce:ArgumentAssignmentList>
           </xtce:BaseMetaCommand>
-          <xtce:ArgumentList/>
           <xtce:CommandContainer name="CI_DEBUG_CI_DEBUG_RESET_COUNTERS_CC_CommandContainer">
-            <xtce:EntryList/>
+            <xtce:EntryList>
+            </xtce:EntryList>
           </xtce:CommandContainer>
         </xtce:MetaCommand>
         <xtce:MetaCommand name="CI_DEBUG_NOOP_CC">
